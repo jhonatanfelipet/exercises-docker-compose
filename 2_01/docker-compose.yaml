@@ -1,5 +1,5 @@
 services:
-  yt-dlp-ubuntu:
+  logger-app:
     image: devopsdockeruh/simple-web-service
     build: .
     volumes:
