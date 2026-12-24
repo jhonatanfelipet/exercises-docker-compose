@@ -4,6 +4,8 @@ services:
     container_name: backend
     ports:
       - 8080:8080
+    environment:
+      - REDIS_HOST=redis
     command: ["./server"]
 
   frontend:
@@ -12,3 +14,11 @@ services:
     ports:
       - 5001:5001
     command: ["serve", "-s", "-l", "5001", "build"]
+  
+  redis:
+    image: redis:alpine
+    container_name: redis
+    ports:
+      - 6379:6379
+    restart: unless-stopped
+    command: ["redis-server"]
