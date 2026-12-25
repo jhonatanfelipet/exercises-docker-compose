@@ -2,24 +2,24 @@ services:
   frontend:
     image: jhonatanfelipet/frontend:latest
     container_name: frontend
-    ports:
-      - 5001:5001
+    # ports:
+    #   - 5001:5001
     command: ["serve", "-s", "-l", "5001", "build"]
   backend:
     image: jhonatanfelipet/backend:latest
     container_name: backend
-    ports:
-      - 8080:8080
+    # ports:
+    #   - 8080:8080
     environment:
       - REQUEST_ORIGIN=http://localhost:8000
       - REDIS_HOST=redis
-      - POSTGRES_HOST=postgres
+      - POSTGRES_HOST=db
       - POSTGRES_USER=user
       - POSTGRES_PASSWORD=password
       - POSTGRES_DATABASE=mydb
     depends_on:
       - redis
-      - postgres
+      - db
     command: ["./server"]
 
   redis:
@@ -28,7 +28,7 @@ services:
     restart: unless-stopped
     command: ["redis-server"]
 
-  postgres:
+  db:
     image: postgres:18-alpine
     container_name: postgres
     restart: unless-stopped
@@ -36,13 +36,13 @@ services:
       POSTGRES_USER: user
       POSTGRES_PASSWORD: password
       POSTGRES_DB: mydb
-    ports:
-      - 5432:5432
+    # ports:
+    #   - 5432:5432
     volumes:
       - ./database:/var/lib/postgresql
     command: ["postgres"]
 
-  proxy:
+  nginx:
     image: nginx
     container_name: proxy
     ports:
