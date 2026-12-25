@@ -1,4 +1,10 @@
 services:
+  frontend:
+    image: jhonatanfelipet/frontend:latest
+    container_name: frontend
+    ports:
+      - 5001:5001
+    command: ["serve", "-s", "-l", "5001", "build"]
   backend:
     image: jhonatanfelipet/backend:latest
     container_name: backend
@@ -15,13 +21,6 @@ services:
       - postgres
     command: ["./server"]
 
-  frontend:
-    image: jhonatanfelipet/frontend:latest
-    container_name: frontend
-    ports:
-      - 5001:5001
-    command: ["serve", "-s", "-l", "5001", "build"]
-  
   redis:
     image: redis:alpine
     container_name: redis
